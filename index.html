@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WRO Türkiye Analiz ve Tarihçe</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 10px 20px; /* Dikey boşluğu azalttım */
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            font-size: 24px; /* Başlık boyutunu biraz küçülttüm */
+        }
+        
+        /* Sekme (Tab) Butonları Stili */
+        .tab {
+            overflow: hidden;
+            border-bottom: 2px solid #34495e;
+            background-color: #e8f4f8;
+            border-radius: 8px 8px 0 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+        }
+        .tab button {
+            background-color: inherit;
+            float: left;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 10px 20px;
+            transition: 0.3s;
+            font-size: 15px;
+            font-weight: bold;
+            color: #34495e;
+            flex-grow: 1;
+        }
+        .tab button:hover {
+            background-color: #d1e8f0;
+        }
+        .tab button.active {
+            background-color: #34495e;
+            color: white;
+        }
+
+        /* Sekme İçerik Stili */
+        .tabcontent {
+            display: none;
+            padding: 15px 20px;
+            background-color: #fff;
+            max-width: 1160px;
+            margin: 0 auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 0 0 8px 8px;
+            animation: fadeEffect 0.5s;
+        }
+        
+        /* Animasyon */
+        @keyframes fadeEffect {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        /* Tablo Stilleri (Tek ekrana sığması için optimize edildi) */
+        .table-container {
+            overflow-x: auto;
+            overflow-y: auto;
+            max-height: 75vh; /* Tablonun yüksekliğini ekranın %75'i ile sınırlandırır */
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px; /* Yazı boyutunu küçülttüm */
+        }
+        th, td {
+            padding: 8px 10px; /* Satır boşluklarını daralttım */
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+            transition: all 0.2s ease-in-out;
+        }
+        th {
+            background-color: #f4f7f6;
+            color: #2c3e50;
+            font-weight: 600;
+            position: sticky; /* Başlıkların yukarıda sabit kalmasını sağlar */
+            top: 0;
+            z-index: 1;
+        }
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+        td {
+            cursor: pointer;
+        }
+        td:hover {
+            background-color: #e8f4f8;
+        }
+        .highlight {
+            background-color: #ffeaa7 !important;
+            color: #d35400 !important;
+            font-weight: bold;
+        }
+
+        /* Analiz Kartları Stili */
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .analysis-card {
+            background: #fdfdfd;
+            border: 1px solid #e1e8ed;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            font-size: 14px;
+        }
+        .analysis-card h3 {
+            margin-top: 0;
+            color: #2980b9;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+            font-size: 16px;
+        }
+        .analysis-card ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        .analysis-card li {
+            padding: 6px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+        .analysis-card li:last-child {
+            border-bottom: none;
+        }
+        .score {
+            font-weight: bold;
+            color: #e67e22;
+        }
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffecb5;
+            padding: 8px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #856404;
+        }
+        
+        @media (max-width: 768px) {
+            .analysis-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>WRO Türkiye Bilgi Ekranı</h1>
+
+    <div class="tab">
+        <button class="tablinks active" onclick="openTab(event, 'AnalizSekmesi')">WRO26 Yıldızlar Analiz</button>
+        <button class="tablinks" onclick="openTab(event, 'TabloSekmesi')">Ödül Alanlar Listesi</button>
+    </div>
+
+    <div id="AnalizSekmesi" class="tabcontent" style="display: block;">
+        
+        <div class="analysis-grid">
+            <div class="analysis-card">
+                <h3>1. Tur Başarı Durumu (%75 Barajı)</h3>
+                <p>Maksimum puan olan <strong>156 puanın %75'i (117 puan)</strong> baz alındığında, ilk turda bu barajı geçmeyi başaran yalnızca <strong>4 takım</strong> bulunmaktadır:</p>
+                <ul>
+                    <li><span>THE MARTIANS</span> <span class="score">149 Puan</span></li>
+                    <li><span>SPICA</span> <span class="score">137 Puan</span></li>
+                    <li><span>JR. TORNADO</span> <span class="score">129 Puan</span></li>
+                    <li><span>CYBERTEAM</span> <span class="score">126 Puan</span></li>
+                </ul>
+                <p style="font-size: 12px; color: #7f8c8d; margin-top: 10px;">*Diğer tüm takımlar 117 puanın altında kalmıştır (5. sıradaki en yüksek puan 109'dur).</p>
+            </div>
+
+            <div class="analysis-card">
+                <h3>2. Tur Zirve Sıralaması (İlk 10 Puan)</h3>
+                <p>2. kısım (tur) en yüksek puanlarına göre takımların başarı sıralaması:</p>
+                <ul>
+                    <li><span>ROBOTICS MASTERS</span> <span class="score">89 Puan</span></li>
+                    <li><span>TECH TITANS</span> <span class="score">89 Puan</span></li>
+                    <li><span>ROBO_TURCO</span> <span class="score">86 Puan</span></li>
+                    <li><span>THE MARTIANS</span> <span class="score">84 Puan</span></li>
+                    <li><span>JR. TORNADO</span> <span class="score">79 Puan</span></li>
+                    <li><span>ROBOTRIO</span> <span class="score">79 Puan</span></li>
+                    <li><span>DOĞAL ZEKA</span> <span class="score">79 Puan</span></li>
+                    <li><span>VEGA</span> <span class="score">71 Puan</span></li>
+                    <li><span>SPICA (+19 Takım)</span> <span class="score">69 Puan</span></li>
+                </ul>
+                <div class="note">
+                    <strong>Dikkat Çeken Detay:</strong> 2. turda tam 20 farklı takım (SPICA, CYBERTEAM, ENKA TECH V2, vb.) aynı maksimum puanı (69) aldığı için 9. ve 10. sıraları teknik olarak bu 20 takım paylaşmaktadır.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="TabloSekmesi" class="tabcontent">
+        <div class="table-container">
+            <table id="wroTable">
+                <thead>
+                    <tr>
+                        <th>Yıl</th>
+                        <th>Ödül</th>
+                        <th>Robomission Küçük Yıldızlar</th>
+                        <th>Robomission Yıldızlar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>2025</td><td>Birincilik</td><td><b>THUNDER/BOTS</b> (42 - FMV ÖZEL ISPARTAKULE IŞIK ORTAOKULU)</td><td><b>THE MARTIANS</b> (54 - ÖZEL ÇAKABEY ORTAOKULU)</td></tr>
+                    <tr><td>2025</td><td>İkincilik</td><td><b>DRAGONROBOTİCS</b> (23 - MALTEPE KADİR HAS BİLİM VE SANAT MERKEZİ)</td><td><b>JR. TORNADO</b> (261 - ÖZEL BAHÇEŞEHİR KAYSERİ ORTAOKULU)</td></tr>
+                    <tr><td>2025</td><td>Üçüncülük</td><td><b>WALLBOTS</b> (112 - ÖZEL ÇAKABEY ORTAOKULU)</td><td><b>SPICA</b> (417 - ÇİĞLİ AYDOĞAN YAĞCI BİLİM VE SANAT MERKEZİ)</td></tr>
+                    <tr><td>2024</td><td>Birincilik</td><td><b>EARTBOTS</b> (107 - ÖZEL ÇAKABEY ORTAOKULU)</td><td><b>ARTIFUSION</b> (86 - ÖZEL ÇAKABEY LİSESİ)</td></tr>
+                    <tr><td>2024</td><td>İkincilik</td><td><b>ROBOTAKEV</b> (227 - TAKEV ÖZEL ORTAOKULU)</td><td><b>SIRIUS A</b> (295 - DR. M. HİLMİ GÜLER BİLİM VE SANAT MERKEZİ)</td></tr>
+                    <tr><td>2024</td><td>Üçüncülük</td><td><b>JR TORNADO POWER</b> (256 - ÖZEL BAHÇEŞEHİR KAYSERİ ORTAOKULU)</td><td><b>JUNIOR ALTAŞ</b> (182 - ÖZEL ALTAŞ ORTAOKULU)</td></tr>
+                    <tr><td>2023</td><td>Birincilik</td><td><b>ALBATROS</b> (18 - Bireysel)</td><td><b>JUNIOR ALTAŞ</b> (85 - ÖZEL ALTAŞ ORTAOKULU)</td></tr>
+                    <tr><td>2023</td><td>İkincilik</td><td><b>ROBALANYA</b> (20 - ALANYA BİLİM VE SANAT MERKEZİ)</td><td><b>ROBARMY1</b> (105 - DR. M. HİLMİ GÜLER BİLİM VE SANAT MERKEZİ)</td></tr>
+                    <tr><td>2023</td><td>Üçüncülük</td><td><b>CODE MASTERS</b> (14 - ÖZEL ERASLAN ORTAOKULU)</td><td><b>6TH DIMENSION</b> (21 - ÖZEL ÇAKABEY LİSESİ)</td></tr>
+                    <tr><td>2022</td><td>Birincilik</td><td><b>ÇAKABOTS</b> (278)</td><td><b>COME ON</b> (267)</td></tr>
+                    <tr><td>2022</td><td>İkincilik</td><td><b>GLADIATORS</b> (13)</td><td><b>ROBARMY-1</b> (40)</td></tr>
+                    <tr><td>2022</td><td>Üçüncülük</td><td><b>SİRİUS</b> (30)</td><td><b>GOD OF LEGO</b> (178)</td></tr>
+                    <tr><td>2021</td><td>Birincilik</td><td><b>ÇAKABOTS</b> (13)</td><td><b>SPARK</b> (2)</td></tr>
+                    <tr><td>2021</td><td>İkincilik</td><td><b>ÇAKATECH</b> (5)</td><td><b>ROBOTUM</b> (121)</td></tr>
+                    <tr><td>2021</td><td>Üçüncülük</td><td><b>BİLNETECH KİDS</b> (22)</td><td><b>BİLBOTS</b> (42)</td></tr>
+                    <tr><td>2019</td><td>Birincilik</td><td>-</td><td><b>Bandboat</b> (284)</td></tr>
+                    <tr><td>2019</td><td>İkincilik</td><td>-</td><td><b>Magnetech Initium</b> (235)</td></tr>
+                    <tr><td>2019</td><td>Üçüncülük</td><td>-</td><td><b>Thunderforce</b> (352)</td></tr>
+                    <tr><td>2018</td><td>Birincilik</td><td>-</td><td><b>Robarmy - 4</b> (45)</td></tr>
+                    <tr><td>2018</td><td>İkincilik</td><td>-</td><td><b>Bilsem 10</b> (104)</td></tr>
+                    <tr><td>2018</td><td>Üçüncülük</td><td>-</td><td><b>Robomer</b> (214)</td></tr>
+                    <tr><td>2017</td><td>Birincilik</td><td>-</td><td><b>ROBISTIM QUARK</b> (24)</td></tr>
+                    <tr><td>2017</td><td>İkincilik</td><td>-</td><td><b>ROBOBRAINS</b> (101)</td></tr>
+                    <tr><td>2017</td><td>Üçüncülük</td><td>-</td><td><b>ROBOTAKEV</b> (100)</td></tr>
+                    <tr><td>2016</td><td>Birincilik</td><td>-</td><td><b>ROBİSTİM KUANTUM</b> (25)</td></tr>
+                    <tr><td>2015</td><td>Birincilik</td><td>-</td><td><b>ROBİSTİM</b> (4)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Sekme Değiştirme Fonksiyonu
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            
+            // Tüm içerikleri gizle
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            
+            // Tüm butonların 'active' sınıfını kaldır
+            tablinks = document.getElementsByClassName("tablinks");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            
+            // Tıklanan sekmeyi göster ve butonuna 'active' sınıfı ekle
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        // Tablo Tıklama (Vurgulama) Fonksiyonu
+        document.addEventListener('DOMContentLoaded', function() {
+            const cells = document.querySelectorAll('#wroTable tbody td');
+            cells.forEach(cell => {
+                cell.addEventListener('click', function() {
+                    this.classList.toggle('highlight');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
